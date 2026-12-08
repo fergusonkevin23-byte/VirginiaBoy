@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. The visual direction is not chosen yet.
+  Change colors, type, and spacing here so a later direction can drop in
+  without hunting through components.
+*/
+:root {
+  --background: #f6f5f2;
+  --foreground: #1a1917;
+  --muted: #5f5b55;
+  --border: #e4dfd6;
+  --surface: #fffcf8;
+  --accent: #1a1917;
+  --accent-foreground: #f6f5f2;
+  --focus: #1a1917;
+  --danger: #8c2f2f;
+  --success: #1f6b45;
+  --font-serif-family: Georgia, "Times New Roman", serif;
+  --gutter: 1.25rem;
+  --section: 4.5rem;
+  --spacing-unit: 0.25rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-family);
+  --spacing: var(--spacing-unit);
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 70;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
