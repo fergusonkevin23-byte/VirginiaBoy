@@ -5,6 +5,9 @@
 
 export const siteName = "VirginiaBoy";
 
+export const instagramHandle = "@Virginiaboy_";
+export const instagramUrl = "https://www.instagram.com/virginiaboy_/";
+
 export const featuredCollectionHandles = [
   "new-arrivals",
   "outerwear",
@@ -35,13 +38,9 @@ export const heroMedia: HeroMedia = {
 };
 
 export const primaryNav = [
-  { href: "/collections/all", label: "Shop" },
-  { href: "/collections/new-arrivals", label: "New" },
-  { href: "/collections/outerwear", label: "Outerwear" },
-  { href: "/collections/shirts", label: "Shirts" },
-  { href: "/collections/knitwear", label: "Knitwear" },
-  { href: "/collections/bottoms", label: "Bottoms" },
+  { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = [

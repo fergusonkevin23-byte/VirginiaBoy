@@ -5,9 +5,11 @@ export async function CartCount() {
   const count = cart.totalQuantity;
   const noun = count === 1 ? "item" : "items";
   return (
-    <>
-      <span className="sr-only">Cart, {count} {noun}</span>
-      <span aria-hidden="true">Cart ({count})</span>
-    </>
+    <span className="site-bag-count">
+      <span className="sr-only">
+        Bag, {count} {noun}
+      </span>
+      <span aria-hidden="true">{count}</span>
+    </span>
   );
 }

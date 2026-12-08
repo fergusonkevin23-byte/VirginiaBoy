@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Container } from "@/components/container";
 import { NewsletterForm } from "@/components/newsletter-form";
-import { footerNav } from "@/lib/site";
+import { footerNav, instagramHandle, instagramUrl } from "@/lib/site";
 
 async function CopyrightYear() {
   "use cache";
@@ -39,6 +39,11 @@ export function SiteFooter() {
       <Container className="border-t border-border py-6 text-sm text-muted">
         <p>
           © <CopyrightYear /> VirginiaBoy. A clothing brand owned by Everydaycounts.
+        </p>
+        <p className="mt-2">
+          <a href={instagramUrl} rel="noopener noreferrer">
+            Instagram {instagramHandle}
+          </a>
         </p>
       </Container>
     </footer>

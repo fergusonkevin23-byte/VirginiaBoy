@@ -9,8 +9,8 @@ export default function NotFound() {
         <p className="mt-4 max-w-lg text-muted">
           That page is not in the shop. The catalog may still be sample data.
         </p>
-        <Link href="/collections/all" className="mt-6 inline-flex text-sm underline">
-          Browse the catalog
+        <Link href="/shop" className="mt-6 inline-flex text-sm underline">
+          Back to the shop
         </Link>
       </Container>
     </main>

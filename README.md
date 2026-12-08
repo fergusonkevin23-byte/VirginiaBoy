@@ -60,7 +60,8 @@ public/placeholders/  labeled sample photos
 
 ## Routes
 
-- `/` home: hero slot, featured collections, new arrivals
+- `/` single-screen splash (owner photo, Enter, Instagram, newsletter bar)
+- `/shop` featured collections and new arrivals
 - `/collections/[handle]` and `/collections/all`: grid, size / color / price filters in the query string
 - `/products/[handle]`: gallery, size guide, variant pickers, stock, add to cart
 - `/cart`: lines, quantity, subtotal, checkout
