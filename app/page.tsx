@@ -17,15 +17,20 @@ export default function HomePage() {
         <Link href="/about">About</Link>
       </nav>
       <div className="splash-stage">
-        <Image
-          src="/images/hero-original.png"
-          alt="Virginia Boy trucker cap, from behind"
-          width={1290}
-          height={1319}
-          priority
-          className="splash-hero"
-          sizes="(max-width: 600px) 86vw, 70vh"
-        />
+        <div className="splash-frame">
+          <Image
+            src="/images/hero-original.png"
+            alt="Virginia Boy trucker cap, from behind"
+            width={1290}
+            height={1319}
+            priority
+            className="splash-hero"
+            sizes="(max-width: 600px) 86vw, 70vh"
+          />
+          <Link href="/shop" className="splash-enter">
+            Enter
+          </Link>
+        </div>
       </div>
     </main>
   );
