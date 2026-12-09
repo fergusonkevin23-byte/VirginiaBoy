@@ -60,7 +60,7 @@ public/placeholders/  labeled sample photos
 
 ## Routes
 
-- `/` single-screen splash (owner photo, Enter, Instagram, newsletter bar)
+- `/` single-screen splash: the owner photo, plus Shop and About
 - `/shop` featured collections and new arrivals
 - `/collections/[handle]` and `/collections/all`: grid, size / color / price filters in the query string
 - `/products/[handle]`: gallery, size guide, variant pickers, stock, add to cart

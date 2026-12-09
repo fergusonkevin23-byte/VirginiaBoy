@@ -161,142 +161,43 @@ html:has(.splash) body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding-bottom: 72px;
   background: #fff;
   color: #000;
   font-family: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+}
+
+.splash-links {
+  flex: none;
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 0;
   font-size: 11px;
-  line-height: 1.9;
-}
-
-.splash[data-bar="closed"] {
-  padding-bottom: 0;
-}
-
-.splash h1 {
-  font-family: inherit;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
 }
 
-.splash-title {
-  flex: none;
-  text-align: center;
-  margin-top: 30px;
-  font-size: 11px;
-}
-
-.splash-pic {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-}
-
-.splash-hero {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.splash-caption {
-  position: relative;
-  flex: none;
-  margin-top: 18px;
-  height: 56px;
-}
-
-.splash-caption-inner {
-  position: absolute;
-  left: calc(50% - var(--hw) + 115px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-size: 11px;
-  line-height: 1.9;
-}
-
-.splash-enter {
+.splash-links a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.splash-ig {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  margin-top: 6px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.splash-bar-wrap {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  height: 72px;
-  background: #fff;
-  border-top: 1px solid #e6e6e6;
-}
-
-.splash-bar {
+.splash-stage {
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  height: 100%;
-  padding: 0 56px;
+  padding: 1.5rem 3rem 3rem;
 }
 
-.splash-bar span {
-  font-size: 11px;
-}
-
-.splash-bar input {
-  width: 280px;
-  border: 0;
-  border-bottom: 1px solid #000;
-  background: transparent;
-  height: 28px;
-  font: 400 11px var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
-  color: #000;
-  border-radius: 0;
-}
-
-.splash-bar input::placeholder {
-  color: #595959;
-  opacity: 1;
-}
-
-.splash-bar button {
-  background: #000;
-  color: #fff;
-  border: 0;
-  height: 32px;
-  padding: 0 26px;
-  font: 500 11px var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-
-.splash-bar-close {
-  position: absolute;
-  right: 28px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  background: transparent;
-  color: #000;
-  font-size: 20px;
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
+.splash-hero {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 @media (max-width: 600px) {
@@ -319,62 +220,12 @@ html:has(.splash) body {
     margin-right: -0.3em;
   }
 
-  .splash {
-    padding-bottom: 128px;
+  .splash-links {
+    gap: 1rem;
+    padding: 1rem 1.15rem 0;
   }
 
-  .splash[data-bar="closed"] {
-    padding-bottom: 0;
-  }
-
-  .splash-title {
-    margin-top: 22px;
-  }
-
-  .splash-pic {
-    flex: none;
-    margin: 22px 16px 0;
-  }
-
-  .splash-hero {
-    width: 100%;
-    height: auto;
-    max-height: none;
-  }
-
-  .splash-caption {
-    height: 60px;
-    margin-top: 20px;
-  }
-
-  .splash-caption-inner {
-    left: 36px;
-  }
-
-  .splash-bar-wrap {
-    height: 128px;
-  }
-
-  .splash-bar {
-    flex-wrap: wrap;
-    align-content: center;
-    justify-content: flex-start;
-    gap: 10px 12px;
-    padding: 14px 24px;
-  }
-
-  .splash-bar span {
-    width: 100%;
-  }
-
-  .splash-bar input {
-    flex: 1;
-    width: auto;
-  }
-
-  .splash-bar-close {
-    top: 16px;
-    right: 16px;
-    transform: none;
+  .splash-stage {
+    padding: 1rem 1.5rem 1.75rem;
   }
 }
