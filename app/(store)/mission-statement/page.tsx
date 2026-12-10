@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "VirginiaBoy is a clothing brand owned by Everydaycounts.",
-  alternates: { canonical: "/about" },
+  title: "Mission statement",
+  description: "VirginiaBoy is a clothing brand owned by Everydaycounts. Placeholder statement.",
+  alternates: { canonical: "/mission-statement" },
 };
 
-export default function AboutPage() {
+export default function MissionStatementPage() {
   return (
     <main id="main" tabIndex={-1}>
       <article className="page-narrow">
-        <h1>About</h1>
+        <h1>Mission statement</h1>
         <p className="about-copy">
           Placeholder copy. VirginiaBoy is a clothing brand owned by Everydaycounts.
           This paragraph is filler, not a finished mission statement. The clothes,

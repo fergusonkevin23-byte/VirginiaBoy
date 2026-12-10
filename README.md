@@ -68,7 +68,7 @@ public/placeholders/  labeled sample photos
 - `/cart`: lines, quantity, subtotal, checkout
 - `/account`: stub
 - `/order-confirmation`: note, not a receipt
-- `/about`, `/contact`, `/faq`, `/shipping-returns`, `/privacy`, `/terms`
+- `/mission-statement` (also `/about`, which redirects here), `/contact`, `/faq`, `/shipping-returns`, `/privacy`, `/terms`
 
 ## What is stubbed or mocked
 

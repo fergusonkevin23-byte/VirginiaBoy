@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      {
+        source: "/about",
+        destination: "/mission-statement",
+        permanent: false,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

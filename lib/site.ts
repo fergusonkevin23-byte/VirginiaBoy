@@ -40,7 +40,7 @@ export const heroMedia: HeroMedia = {
 export const primaryNav = [
   { href: "/shop", label: "Shop" },
   { href: "/lookbook", label: "Lookbook" },
-  { href: "/about", label: "About" },
+  { href: "/mission-statement", label: "Mission statement" },
 ] as const;
 
 export const footerNav = [
