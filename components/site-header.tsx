@@ -266,7 +266,7 @@ export function SiteHeader({
             Account
           </Link>
         </nav>
-        <Link href="/" className="wordmark">
+        <Link href="/shop" className="wordmark">
           <Image
             src="/brand/logo-script-black-1200.png"
             alt="Virginia Boy"
