@@ -34,6 +34,7 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-nav: var(--font-inter-tight), var(--font-inter), Helvetica, Arial, sans-serif;
   --spacing: var(--spacing-unit);
   --spacing-gutter: var(--gutter);
   --spacing-section: var(--section);
@@ -128,14 +129,15 @@ h3 {
 .nav-link {
   border: 0;
   background: transparent;
-  color: #000;
+  color: #111;
   padding: 0;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: -0.01em;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
+  text-transform: none;
   cursor: pointer;
 }
 
@@ -265,14 +267,16 @@ h3 {
   justify-content: space-between;
   border: 0;
   background: transparent;
-  color: #000;
+  color: #111;
   padding: 0;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 700;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 500;
   letter-spacing: -0.01em;
+  line-height: 1.2;
   text-align: left;
   text-decoration: none;
+  text-transform: none;
   cursor: pointer;
 }
 
@@ -321,7 +325,12 @@ h3 {
   border-radius: 0;
   background: transparent;
   padding: 8px 0;
-  font-size: 13px;
+  color: #111;
+  font-family: var(--font-nav);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .mobile-level { animation: menu-fade 0.4s ease; }
@@ -340,14 +349,16 @@ h3 {
   justify-content: space-between;
   border: 0;
   background: transparent;
-  color: #000;
+  color: #111;
   padding: 20px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-nav);
+  font-size: 15px;
+  font-weight: 500;
   letter-spacing: -0.01em;
+  line-height: 1.2;
   text-align: left;
   text-decoration: none;
+  text-transform: none;
   cursor: pointer;
 }
 
