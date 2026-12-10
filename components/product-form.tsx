@@ -67,7 +67,10 @@ export function ProductForm({
         {stock.label}
       </p>
 
-      {colorOption ? (
+      {colorOption && colorOption.values.length === 1 ? (
+        <input type="hidden" name="color" value={colorOption.values[0]} />
+      ) : null}
+      {colorOption && colorOption.values.length > 1 ? (
         <fieldset className="mt-6">
           <legend className="choice-legend">Color</legend>
           <ul className="choice-list">

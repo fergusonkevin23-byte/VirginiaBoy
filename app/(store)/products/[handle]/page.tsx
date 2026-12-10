@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { JsonLd } from "@/components/json-ld";
@@ -8,6 +8,33 @@ import { getProduct, getProducts } from "@/lib/commerce/catalog";
 import type { Product } from "@/lib/commerce/types";
 import { cartErrorMessage } from "@/lib/commerce/messages";
 import { absoluteUrl } from "@/lib/site";
+
+const truckerColorPages: Record<string, string> = {
+  jade: "/products/virginia-boy-trucker-jade",
+  fragment: "/products/virginia-boy-trucker-fragment",
+  black: "/products/virginia-boy-trucker-black",
+  camo: "/products/virginia-boy-trucker-camo",
+};
+
+function truckerColorPath(color: string | undefined): string {
+  const slug = (color ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return truckerColorPages[slug] ?? truckerColorPages.jade;
+}
+
+async function LegacyTruckerRedirect({
+  searchParams,
+}: {
+  searchParams: Promise<{ color?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const raw = Array.isArray(params.color) ? params.color[0] : params.color;
+  redirect(truckerColorPath(raw));
+  return null;
+}
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -58,6 +85,13 @@ async function ProductPurchase({
 
 export default async function ProductPage(props: PageProps<"/products/[handle]">) {
   const { handle } = await props.params;
+  if (handle === "virginia-boy-trucker") {
+    return (
+      <Suspense fallback={null}>
+        <LegacyTruckerRedirect searchParams={props.searchParams} />
+      </Suspense>
+    );
+  }
   const product = await getProduct(handle);
   if (!product) notFound();
 
@@ -96,7 +130,13 @@ export default async function ProductPage(props: PageProps<"/products/[handle]">
   return (
     <main id="main" tabIndex={-1}>
       <JsonLd data={jsonLd} />
-      <div className="product-page">
+      <div
+        className={
+          product.productType === "Hat" && !product.isPlaceholder
+            ? "product-page product-page-hat"
+            : "product-page"
+        }
+      >
         <Suspense
           fallback={
             <ProductDetail product={product} initialColor="jade" />

@@ -55,19 +55,23 @@ const truckerImages: Record<string, CommerceImage> = {
   },
 };
 
-const drafts: Draft[] = [
-  {
-    handle: "virginia-boy-trucker",
-    title: "Virginia Boy Trucker",
+const truckerDrafts: Draft[] = (["Jade", "Fragment", "Black", "Camo"] as const).map(
+  (color) => ({
+    handle: `virginia-boy-trucker-${color.toLowerCase()}`,
+    title: `Virginia Boy Trucker - ${color}`,
     productType: "Hat",
-    blurb: "A trucker cap with the Virginia Boy script on the front. One size.",
+    blurb: `A trucker cap in ${color} with the Virginia Boy script on the front. One size.`,
     price: "48.00",
-    colors: ["Jade", "Fragment", "Black", "Camo"],
+    colors: [color],
     sizes: ["One Size"],
     createdAt: "2026-12-10T12:00:00.000Z",
-    colorImages: truckerImages,
+    colorImages: { [color]: truckerImages[color] },
     placeholder: false,
-  },
+  }),
+);
+
+const drafts: Draft[] = [
+  ...truckerDrafts,
   {
     handle: "richmond-oxford",
     title: "The Richmond Oxford",
@@ -168,7 +172,10 @@ const collectionDefs: {
     description:
       "Placeholder collection. The newest sample pieces in the catalog.",
     productHandles: [
-      "virginia-boy-trucker",
+      "virginia-boy-trucker-jade",
+      "virginia-boy-trucker-fragment",
+      "virginia-boy-trucker-black",
+      "virginia-boy-trucker-camo",
       "shenandoah-flannel",
       "capitol-pleated-short",
       "blue-ridge-field-jacket",

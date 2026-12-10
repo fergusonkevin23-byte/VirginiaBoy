@@ -818,12 +818,34 @@ h3 {
   .home-hero-image { max-height: calc(100vh - 88px - 2.5rem); }
 }
 
+.product-page-hat .gallery {
+  justify-content: center;
+}
+
+.product-page-hat .gallery-stage {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+
 @media (min-width: 900px) {
   .product-page {
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
     align-items: start;
     gap: 1.5rem;
     padding: 1.25rem 1.5rem 4rem;
+  }
+
+  .product-page-hat {
+    align-items: center;
+  }
+
+  .product-page-hat .gallery-stage {
+    width: min(100%, 28rem);
+  }
+
+  /* The hat sits at 48.6% of the frame, so shift it onto the info block's middle. */
+  .product-page-hat .gallery-stage img {
+    transform: translateY(1.4%);
   }
 
   .gallery {
