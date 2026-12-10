@@ -34,7 +34,6 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
-  --font-wordmark: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --spacing: var(--spacing-unit);
   --spacing-gutter: var(--gutter);
   --spacing-section: var(--section);
@@ -161,30 +160,18 @@ h3 {
 
 .wordmark {
   position: absolute;
+  top: 50%;
   left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: translateX(-50%);
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-  font-family: var(--font-wordmark);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 0.9;
+  z-index: 1;
+  display: block;
+  line-height: 0;
+  transform: translate(-50%, -50%);
 }
 
-.wordmark-main {
-  font-size: 1.55rem;
-}
-
-.wordmark-sub {
-  margin-top: 0.28rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+.wordmark-logo {
+  display: block;
+  width: auto;
+  height: 42px;
 }
 
 .site-tools-links {
@@ -779,6 +766,8 @@ h3 {
 
   .site-nav { display: flex; }
 
+  .wordmark-logo { height: 66px; }
+
   .home-hero { padding-top: 88px; }
 
   .home-hero-image { max-height: calc(100vh - 88px - 2.5rem); }
@@ -799,10 +788,6 @@ h3 {
 
   .thumbs {
     flex-direction: column;
-  }
-
-  .wordmark-main {
-    font-size: 1.85rem;
   }
 }
 

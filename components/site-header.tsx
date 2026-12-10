@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -266,8 +267,14 @@ export function SiteHeader({
           </Link>
         </nav>
         <Link href="/" className="wordmark">
-          <span className="wordmark-main">Virginia Boy</span>
-          <span className="wordmark-sub">Everydaycounts</span>
+          <Image
+            src="/brand/logo-script-black-1200.png"
+            alt="Virginia Boy"
+            width={1200}
+            height={1017}
+            priority
+            className="wordmark-logo"
+          />
         </Link>
         <Link href="/cart" className="site-bag">
           <BagIcon />

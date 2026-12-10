@@ -31,7 +31,7 @@ export default async function HomePage() {
           }
         />
         <main id="main" tabIndex={-1}>
-          <h1 className="sr-only">VirginiaBoy</h1>
+          <h1 className="sr-only">Virginia Boy</h1>
           <section className="home-hero" aria-label="Virginia Boy">
             <Image
               src="/images/hero-original.png"
