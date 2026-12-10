@@ -3,6 +3,38 @@ import { FadeIn } from "@/components/fade-in";
 import { ProductImage } from "@/components/product-image";
 import { formatMoney } from "@/lib/commerce/money";
 import type { Product } from "@/lib/commerce/types";
+import { optionValue, productOption } from "@/lib/commerce/variants";
+
+export function colorChoices(product: Product) {
+  const option = productOption(product, "color");
+  if (!option || product.isPlaceholder) return [];
+  const seen = new Set<string>();
+  return option.values.flatMap((value) => {
+    const variant = product.variants.find(
+      (item) => optionValue(item, "color") === value && item.image,
+    );
+    if (!variant?.image || seen.has(variant.image.url)) return [];
+    seen.add(variant.image.url);
+    return [{ value, image: variant.image }];
+  });
+}
+
+function ColorChoices({ product }: { product: Product }) {
+  const colors = colorChoices(product);
+  if (colors.length < 2) return null;
+  return (
+    <div className="catalog-colors">
+      <ul className="catalog-swatches" aria-hidden="true">
+        {colors.map((color) => (
+          <li key={color.value} className="catalog-swatch">
+            <ProductImage image={color.image} sizes="22px" />
+          </li>
+        ))}
+      </ul>
+      <p>Available in {colors.length} colors</p>
+    </div>
+  );
+}
 
 export function CatalogGrid({
   products,
@@ -32,6 +64,7 @@ export function CatalogGrid({
               <div className="catalog-meta">
                 <h3>{product.title}</h3>
                 <p>{formatMoney(product.priceRange.min)}</p>
+                <ColorChoices product={product} />
                 {product.isPlaceholder ? (
                   <p className="sr-only">Placeholder product</p>
                 ) : null}

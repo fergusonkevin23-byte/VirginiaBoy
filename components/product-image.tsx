@@ -20,6 +20,7 @@ export function ProductImage({
       height={image.height}
       sizes={sizes}
       priority={priority}
+      unoptimized={image.url.startsWith("/products/")}
       className={className}
     />
   );

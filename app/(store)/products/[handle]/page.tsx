@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { JsonLd } from "@/components/json-ld";
-import { ProductForm } from "@/components/product-form";
-import { ProductGallery } from "@/components/product-gallery";
+import { ProductDetail } from "@/components/product-detail";
 import { getProduct, getProducts } from "@/lib/commerce/catalog";
+import type { Product } from "@/lib/commerce/types";
 import { cartErrorMessage } from "@/lib/commerce/messages";
 import { absoluteUrl } from "@/lib/site";
 
@@ -37,19 +37,22 @@ export async function generateMetadata(
   };
 }
 
-async function CartErrorBanner({
+async function ProductPurchase({
+  product,
   searchParams,
 }: {
-  searchParams: Promise<{ cartError?: string | string[] }>;
+  product: Product;
+  searchParams: Promise<{ cartError?: string | string[]; color?: string | string[] }>;
 }) {
   const params = await searchParams;
   const code = typeof params.cartError === "string" ? params.cartError : "";
-  const message = cartErrorMessage(code);
-  if (!message) return null;
+  const color = typeof params.color === "string" ? params.color : undefined;
   return (
-    <p role="alert" className="border border-danger px-3 py-2 text-sm text-danger">
-      {message}
-    </p>
+    <ProductDetail
+      product={product}
+      initialColor={color}
+      notice={cartErrorMessage(code) ?? undefined}
+    />
   );
 }
 
@@ -94,13 +97,13 @@ export default async function ProductPage(props: PageProps<"/products/[handle]">
     <main id="main" tabIndex={-1}>
       <JsonLd data={jsonLd} />
       <div className="product-page">
-        <ProductGallery images={product.images} />
-        <div>
-          <Suspense fallback={null}>
-            <CartErrorBanner searchParams={props.searchParams} />
-          </Suspense>
-          <ProductForm product={product} />
-        </div>
+        <Suspense
+          fallback={
+            <ProductDetail product={product} initialColor="jade" />
+          }
+        >
+          <ProductPurchase product={product} searchParams={props.searchParams} />
+        </Suspense>
       </div>
       <section aria-labelledby="related-heading">
         <h2 id="related-heading" className="page-band">

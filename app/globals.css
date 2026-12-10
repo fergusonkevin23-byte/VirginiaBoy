@@ -415,6 +415,34 @@ h3 {
   text-transform: uppercase;
 }
 
+.catalog-swatches {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 0.35rem 0 0.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-swatch {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #111;
+  background: #fff;
+}
+
+.catalog-swatch img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .view-all {
   display: flex;
   justify-content: center;
@@ -592,13 +620,24 @@ h3 {
 
 .thumb {
   position: relative;
+  display: flex;
   width: 52px;
   height: 68px;
   flex: none;
+  align-items: center;
+  justify-content: center;
   border: 1px solid transparent;
   background: #f1efef;
-  padding: 0;
+  padding: 3px;
   cursor: pointer;
+}
+
+.thumb img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .thumb[aria-pressed="true"] {

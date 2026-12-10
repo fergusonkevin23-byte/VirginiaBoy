@@ -23,9 +23,51 @@ type Draft = {
   /** Keys are `${color}|${size}`. Omitted pairs use defaultStock. */
   stock?: Record<string, number>;
   defaultStock?: number;
+  /** One original photo per color. Omitted products use placeholder images. */
+  colorImages?: Record<string, CommerceImage>;
+  placeholder?: boolean;
+};
+
+const truckerImages: Record<string, CommerceImage> = {
+  Jade: {
+    url: "/products/virginia-boy-trucker/trucker-jade.png",
+    altText: "Virginia Boy Trucker in Jade",
+    width: 1290,
+    height: 1514,
+  },
+  Fragment: {
+    url: "/products/virginia-boy-trucker/trucker-fragment.png",
+    altText: "Virginia Boy Trucker in Fragment",
+    width: 667,
+    height: 802,
+  },
+  Black: {
+    url: "/products/virginia-boy-trucker/trucker-black.png",
+    altText: "Virginia Boy Trucker in Black",
+    width: 930,
+    height: 871,
+  },
+  Camo: {
+    url: "/products/virginia-boy-trucker/trucker-camo.png",
+    altText: "Virginia Boy Trucker in Camo",
+    width: 1290,
+    height: 992,
+  },
 };
 
 const drafts: Draft[] = [
+  {
+    handle: "virginia-boy-trucker",
+    title: "Virginia Boy Trucker",
+    productType: "Hat",
+    blurb: "A trucker cap with the Virginia Boy script on the front. One size.",
+    price: "48.00",
+    colors: ["Jade", "Fragment", "Black", "Camo"],
+    sizes: ["One Size"],
+    createdAt: "2026-12-10T12:00:00.000Z",
+    colorImages: truckerImages,
+    placeholder: false,
+  },
   {
     handle: "richmond-oxford",
     title: "The Richmond Oxford",
@@ -126,6 +168,7 @@ const collectionDefs: {
     description:
       "Placeholder collection. The newest sample pieces in the catalog.",
     productHandles: [
+      "virginia-boy-trucker",
       "shenandoah-flannel",
       "capitol-pleated-short",
       "blue-ridge-field-jacket",
@@ -175,7 +218,16 @@ function imagesFor(handle: string, title: string): CommerceImage[] {
 }
 
 function buildProduct(draft: Draft): Product {
-  const images = imagesFor(draft.handle, draft.title);
+  const placeholder = draft.placeholder !== false;
+  const images = draft.colorImages
+    ? draft.colors.map((color) => {
+        const image = draft.colorImages?.[color];
+        if (!image) {
+          throw new Error(`Missing photo for ${draft.handle} ${color}.`);
+        }
+        return image;
+      })
+    : imagesFor(draft.handle, draft.title);
   const variants: ProductVariant[] = [];
   for (const color of draft.colors) {
     for (const size of draft.sizes) {
@@ -194,7 +246,7 @@ function buildProduct(draft: Draft): Product {
         compareAtPrice: draft.compareAtPrice
           ? { amount: draft.compareAtPrice, currencyCode: "USD" }
           : null,
-        image: images[0] ?? null,
+        image: draft.colorImages?.[color] ?? images[0] ?? null,
       });
     }
   }
@@ -211,10 +263,10 @@ function buildProduct(draft: Draft): Product {
     id: `mock:${draft.handle}`,
     handle: draft.handle,
     title: draft.title,
-    description: `${draft.blurb} ${PLACEHOLDER_NOTE}`,
+    description: placeholder ? `${draft.blurb} ${PLACEHOLDER_NOTE}` : draft.blurb,
     vendor: "VirginiaBoy",
     productType: draft.productType,
-    tags: ["placeholder"],
+    tags: placeholder ? ["placeholder"] : [draft.productType.toLowerCase()],
     featuredImage: featured,
     images,
     options: [
@@ -229,10 +281,10 @@ function buildProduct(draft: Draft): Product {
     availableForSale: variants.some((variant) => variant.availableForSale),
     seo: {
       title: draft.title,
-      description: `${draft.blurb} ${PLACEHOLDER_NOTE}`,
+      description: placeholder ? `${draft.blurb} ${PLACEHOLDER_NOTE}` : draft.blurb,
     },
     createdAt: draft.createdAt,
-    isPlaceholder: true,
+    isPlaceholder: placeholder,
   };
 }
 

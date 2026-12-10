@@ -22,12 +22,25 @@ function useIsClient(): boolean {
   );
 }
 
-export function ProductForm({ product }: { product: Product }) {
+export function ProductForm({
+  product,
+  color: colorProp,
+  onColorChange,
+}: {
+  product: Product;
+  color?: string;
+  onColorChange?: (color: string) => void;
+}) {
   const initial = defaultVariant(product);
   const [size, setSize] = useState(initial ? optionValue(initial, "size") ?? "" : "");
-  const [color, setColor] = useState(
+  const [colorState, setColorState] = useState(
     initial ? optionValue(initial, "color") ?? "" : "",
   );
+  const color = colorProp ?? colorState;
+  function setColor(value: string) {
+    if (colorProp === undefined) setColorState(value);
+    onColorChange?.(value);
+  }
   const isClient = useIsClient();
   const sizeOption = productOption(product, "size");
   const colorOption = productOption(product, "color");
@@ -66,7 +79,7 @@ export function ProductForm({ product }: { product: Product }) {
                     type="radio"
                     name="color"
                     value={value}
-                    defaultChecked={value === color}
+                    checked={value === color}
                     onChange={() => setColor(value)}
                   />
                   {value}
