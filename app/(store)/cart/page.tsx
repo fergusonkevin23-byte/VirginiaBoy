@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/container";
 import { ProductImage } from "@/components/product-image";
 import { removeLine, updateLine } from "@/lib/commerce/actions";
 import { getCart } from "@/lib/commerce/cart";
@@ -26,8 +25,8 @@ export default async function CartPage(props: PageProps<"/cart">) {
 
   return (
     <main id="main" tabIndex={-1}>
-      <Container className="py-section">
-        <h1 className="text-4xl">Cart</h1>
+      <div className="page-narrow">
+        <h1>Cart</h1>
         {notice ? (
           <p role="status" className="mt-4 border border-border bg-surface px-4 py-3 text-sm">
             {notice}
@@ -36,7 +35,7 @@ export default async function CartPage(props: PageProps<"/cart">) {
         {cart.lines.length === 0 ? (
           <div className="mt-8 max-w-lg">
             <p>Your cart is empty.</p>
-            <Link href="/collections/all" className="mt-4 inline-flex text-sm underline">
+            <Link href="/shop" className="product-kicker mt-4 inline-flex underline">
               Continue shopping
             </Link>
           </div>
@@ -47,9 +46,9 @@ export default async function CartPage(props: PageProps<"/cart">) {
                 <li key={line.id} className="flex gap-4 py-6">
                   <Link
                     href={`/products/${line.productHandle}`}
-                    className="relative h-28 w-20 shrink-0 bg-border"
+                    className="flex h-28 w-20 shrink-0 items-center justify-center bg-surface"
                   >
-                    <ProductImage image={line.image} sizes="80px" />
+                    <ProductImage image={line.image} sizes="80px" className="max-h-full max-w-full object-contain" />
                   </Link>
                   <div className="flex-1">
                     <h2 className="text-lg">
@@ -80,7 +79,7 @@ export default async function CartPage(props: PageProps<"/cart">) {
                         </label>
                         <button
                           type="submit"
-                          className="inline-flex h-11 items-center border border-border px-3 text-sm"
+                          className="btn-black"
                         >
                           Update
                         </button>
@@ -120,14 +119,14 @@ export default async function CartPage(props: PageProps<"/cart">) {
                 checkoutExternal ? (
                   <a
                     href={cart.checkoutUrl}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center bg-accent px-4 text-sm text-accent-foreground"
+                    className="btn-black mt-5 w-full"
                   >
                     Checkout
                   </a>
                 ) : (
                   <Link
                     href={cart.checkoutUrl}
-                    className="mt-5 inline-flex h-11 w-full items-center justify-center bg-accent px-4 text-sm text-accent-foreground"
+                    className="btn-black mt-5 w-full"
                   >
                     Checkout
                   </Link>
@@ -136,7 +135,7 @@ export default async function CartPage(props: PageProps<"/cart">) {
             </aside>
           </div>
         )}
-      </Container>
+      </div>
     </main>
   );
 }

@@ -10,33 +10,36 @@ export function ProductGallery({ images }: { images: CommerceImage[] }) {
   if (!current) return null;
 
   return (
-    <div>
-      <div className="relative aspect-[3/4] bg-border">
-        <ProductImage
-          image={current}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          priority
-        />
-      </div>
+    <div className="gallery">
       {images.length > 1 ? (
-        <ul className="mt-3 flex gap-2" aria-label="Product photos">
+        <ul className="thumbs" aria-label="Product photos">
           {images.map((image, imageIndex) => (
             <li key={image.url}>
               <button
                 type="button"
+                className="thumb"
                 aria-pressed={imageIndex === index}
                 aria-label={`Show photo ${imageIndex + 1} of ${images.length}`}
                 onClick={() => setIndex(imageIndex)}
-                className={`relative h-20 w-16 border bg-border ${
-                  imageIndex === index ? "border-foreground" : "border-border"
-                }`}
               >
-                <ProductImage image={image} sizes="64px" />
+                <ProductImage
+                  image={image}
+                  sizes="52px"
+                  className="h-full w-full object-contain"
+                />
               </button>
             </li>
           ))}
         </ul>
       ) : null}
+      <div className="gallery-stage">
+        <ProductImage
+          image={current}
+          sizes="(min-width: 900px) 50vw, 100vw"
+          priority
+          className="max-h-[78vh] w-auto max-w-full object-contain"
+        />
+      </div>
     </div>
   );
 }

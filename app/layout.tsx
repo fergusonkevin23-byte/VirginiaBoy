@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Inter_Tight } from "next/font/google";
+import { Barlow_Condensed } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteUrl, siteName } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -40,8 +34,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${interTight.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className={`${barlowCondensed.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

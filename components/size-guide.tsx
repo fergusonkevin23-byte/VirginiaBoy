@@ -25,7 +25,7 @@ export function SizeGuide() {
     <>
       <button
         type="button"
-        className="text-sm underline"
+        className="product-kicker underline"
         onClick={() => dialogRef.current?.showModal()}
       >
         Size guide

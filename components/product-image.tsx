@@ -16,10 +16,11 @@ export function ProductImage({
     <Image
       src={image.url}
       alt={image.altText}
-      fill
+      width={image.width}
+      height={image.height}
       sizes={sizes}
       priority={priority}
-      className={`object-cover ${className}`}
+      className={className}
     />
   );
 }

@@ -43,8 +43,8 @@ export function ContactForm() {
   }
 
   return (
-    <form action="/api/contact" method="post" onSubmit={onSubmit} className="space-y-4">
-      <label htmlFor="contact-name" className="block text-sm">
+    <form action="/api/contact" method="post" onSubmit={onSubmit}>
+      <label htmlFor="contact-name" className="field">
         Name
         <input
           id="contact-name"
@@ -53,10 +53,9 @@ export function ContactForm() {
           autoComplete="name"
           required
           maxLength={100}
-          className="mt-1 block h-11 w-full border border-border bg-background px-3"
         />
       </label>
-      <label htmlFor="contact-email" className="block text-sm">
+      <label htmlFor="contact-email" className="field">
         Email
         <input
           id="contact-email"
@@ -65,10 +64,9 @@ export function ContactForm() {
           autoComplete="email"
           required
           maxLength={254}
-          className="mt-1 block h-11 w-full border border-border bg-background px-3"
         />
       </label>
-      <label htmlFor="contact-message" className="block text-sm">
+      <label htmlFor="contact-message" className="field">
         Message
         <textarea
           id="contact-message"
@@ -76,18 +74,13 @@ export function ContactForm() {
           required
           maxLength={2000}
           rows={6}
-          className="mt-1 block w-full border border-border bg-background px-3 py-2"
         />
       </label>
-      <button
-        type="submit"
-        className="inline-flex h-11 items-center bg-accent px-4 text-sm text-accent-foreground"
-      >
+      <button type="submit" className="btn-black mt-6">
         Send
       </button>
-      <p className="text-sm text-muted">
-        Placeholder. Messages are validated and then discarded. Nothing is
-        emailed or stored.
+      <p className="product-copy mt-4">
+        Placeholder. Messages are validated and then discarded. Nothing is emailed or stored.
       </p>
       {message ? (
         <p role={invalid ? "alert" : "status"} className={invalid ? "text-sm text-danger" : "text-sm"}>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ContentPage } from "@/components/content-page";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,22 +9,15 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main" tabIndex={-1}>
-      <ContentPage title="About">
-        <p>
-          VirginiaBoy is a clothing brand owned by Everydaycounts. The store will
-          live at virginiaboy.com. This page does not describe a finished brand
-          story.
+      <article className="page-narrow">
+        <h1>About</h1>
+        <p className="about-copy">
+          Placeholder copy. VirginiaBoy is a clothing brand owned by Everydaycounts.
+          This paragraph is filler, not a finished mission statement. The clothes,
+          photographs, and words will be replaced before the shop opens. Until then
+          the pictures on this site are samples, and nothing here is an offer to sell.
         </p>
-        <p>
-          The shop is built as a headless storefront. Products, inventory, and
-          checkout will come from Shopify. Until a store is connected, the catalog
-          is a set of labeled samples.
-        </p>
-        <p>
-          Photography, tone of voice, and the visual system are intentionally
-          plain so a later design direction can replace the tokens in one file.
-        </p>
-      </ContentPage>
+      </article>
     </main>
   );
 }

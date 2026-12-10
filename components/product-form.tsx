@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { addToCart } from "@/lib/commerce/actions";
-import { Price } from "@/components/price";
+import { formatMoney } from "@/lib/commerce/money";
 import { SizeGuide } from "@/components/size-guide";
 import type { Product } from "@/lib/commerce/types";
 import {
@@ -13,24 +13,6 @@ import {
   productOption,
   stockStatus,
 } from "@/lib/commerce/variants";
-
-const swatches: Record<string, string> = {
-  white: "#f4f1ea",
-  ecru: "#e4d7c3",
-  "light blue": "#c5d4e4",
-  navy: "#1c2c4c",
-  olive: "#5c6144",
-  indigo: "#2c3a68",
-  stone: "#c9c1b4",
-  charcoal: "#3c3c3c",
-  cream: "#f3ead8",
-  burgundy: "#6e2432",
-  forest: "#234237",
-  tan: "#c4a574",
-  black: "#1a1917",
-  khaki: "#c6b58a",
-  red: "#8d3a32",
-};
 
 function useIsClient(): boolean {
   return useSyncExternalStore(
@@ -53,28 +35,32 @@ export function ProductForm({ product }: { product: Product }) {
   const stock = stockStatus(selected);
   const productAvailable = product.variants.some(isPurchasable);
   const selectedUnavailable = selected ? !isPurchasable(selected) : true;
-  const disableSubmit =
-    !productAvailable || (isClient && selectedUnavailable);
+  const disableSubmit = !productAvailable || (isClient && selectedUnavailable);
 
   return (
-    <form action={addToCart} className="space-y-6">
+    <form action={addToCart} className="product-buy">
       <input type="hidden" name="handle" value={product.handle} />
-      <Price
-        price={selected?.price ?? product.priceRange.min}
-        compareAt={selected?.compareAtPrice}
-        className="text-lg"
-      />
+      <input type="hidden" name="quantity" value="1" />
+      <h1>{product.title}</h1>
+      <p className="product-price">
+        {formatMoney(selected?.price ?? product.priceRange.min)}
+      </p>
+      {product.isPlaceholder ? (
+        <p className="product-kicker">Placeholder product. Not for sale.</p>
+      ) : null}
+      <h2 className="product-kicker mt-6">Details and description</h2>
+      <p className="product-copy mt-2">{product.description}</p>
+      <p className="product-kicker mt-3" role="status">
+        {stock.label}
+      </p>
 
       {colorOption ? (
-        <fieldset>
-          <legend className="text-sm font-medium">
-            Color
-            {color ? <span className="font-normal text-muted">, {color}</span> : null}
-          </legend>
-          <ul className="mt-2 flex flex-wrap gap-2">
+        <fieldset className="mt-6">
+          <legend className="choice-legend">Color</legend>
+          <ul className="choice-list">
             {colorOption.values.map((value) => (
               <li key={value}>
-                <label className="flex min-h-11 cursor-pointer items-center gap-2 border border-border px-3 has-[:checked]:border-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
+                <label className="choice">
                   <input
                     className="sr-only"
                     type="radio"
@@ -82,11 +68,6 @@ export function ProductForm({ product }: { product: Product }) {
                     value={value}
                     defaultChecked={value === color}
                     onChange={() => setColor(value)}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="h-4 w-4 border border-border"
-                    style={{ background: swatches[value.toLowerCase()] ?? "transparent" }}
                   />
                   {value}
                 </label>
@@ -97,62 +78,40 @@ export function ProductForm({ product }: { product: Product }) {
       ) : null}
 
       {sizeOption ? (
-        <fieldset>
-          <legend className="text-sm font-medium">Size</legend>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {sizeOption.values.map((value) => (
-              <li key={value}>
-                <label className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-border px-3 has-[:checked]:border-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
-                  <input
-                    className="sr-only"
-                    type="radio"
-                    name="size"
-                    value={value}
-                    defaultChecked={value === size}
-                    onChange={() => setSize(value)}
-                  />
-                  {value}
-                </label>
-              </li>
-            ))}
+        <fieldset className="mt-5">
+          <legend className="choice-legend">Size</legend>
+          <ul className="choice-list">
+            {sizeOption.values.map((value) => {
+              const variant = findVariant(product, value, color);
+              const soldOut = !variant || !isPurchasable(variant);
+              return (
+                <li key={value}>
+                  <label className={soldOut ? "choice is-sold-out" : "choice"}>
+                    <input
+                      className="sr-only"
+                      type="radio"
+                      name="size"
+                      value={value}
+                      defaultChecked={value === size}
+                      onChange={() => setSize(value)}
+                    />
+                    {value}
+                  </label>
+                </li>
+              );
+            })}
           </ul>
         </fieldset>
       ) : null}
 
-      <p
-        role="status"
-        className={stock.tone === "out" ? "text-danger" : "text-foreground"}
-      >
-        {stock.label}
-      </p>
-
-      <label className="block text-sm" htmlFor={`quantity-${product.handle}`}>
-        Quantity
-        <input
-          id={`quantity-${product.handle}`}
-          name="quantity"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={10}
-          defaultValue={1}
-          className="mt-1 block h-11 w-24 border border-border bg-background px-3"
-        />
-      </label>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          disabled={disableSubmit}
-          className="inline-flex h-11 items-center bg-accent px-5 text-sm text-accent-foreground disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Add to cart
-        </button>
+      <button type="submit" className="btn-black" disabled={disableSubmit}>
+        Add to cart
+      </button>
+      <div className="mt-3">
         <SizeGuide />
       </div>
-      <p className="text-sm text-muted">
-        Payment happens on Shopify hosted checkout. This site never asks for a
-        card number.
+      <p className="product-copy mt-4">
+        Payment happens on Shopify hosted checkout. This site never asks for a card number.
       </p>
     </form>
   );

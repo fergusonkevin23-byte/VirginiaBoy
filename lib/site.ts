@@ -6,7 +6,7 @@
 export const siteName = "VirginiaBoy";
 
 export const instagramHandle = "@Virginiaboy_";
-export const instagramUrl = "https://www.instagram.com/virginiaboy_/";
+export const instagramUrl = "https://instagram.com/Virginiaboy_";
 
 export const featuredCollectionHandles = [
   "new-arrivals",
@@ -39,8 +39,8 @@ export const heroMedia: HeroMedia = {
 
 export const primaryNav = [
   { href: "/shop", label: "Shop" },
+  { href: "/lookbook", label: "Lookbook" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = [

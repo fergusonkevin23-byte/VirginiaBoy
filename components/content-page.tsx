@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Container } from "@/components/container";
 
 export function ContentPage({
   title,
@@ -9,15 +8,12 @@ export function ContentPage({
   children: ReactNode;
 }) {
   return (
-    <Container className="py-section">
-      <article className="max-w-2xl">
-        <p className="border border-border bg-surface px-4 py-3 text-sm text-muted">
-          <strong className="font-medium text-foreground">Placeholder copy. </strong>
-          This page is filler until final brand and legal text is written.
-        </p>
-        <h1 className="mt-6 text-4xl">{title}</h1>
-        <div className="mt-6 space-y-4 text-base leading-7">{children}</div>
-      </article>
-    </Container>
+    <article className="page-narrow">
+      <p className="placeholder-note">
+        Placeholder copy. This page is filler until final text is written.
+      </p>
+      <h1>{title}</h1>
+      <div className="mt-6 space-y-4 text-sm leading-6">{children}</div>
+    </article>
   );
 }
