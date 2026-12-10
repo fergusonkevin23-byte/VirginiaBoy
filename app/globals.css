@@ -849,6 +849,10 @@ h3 {
   .home-hero { padding-top: 88px; }
 
   .home-hero-image { max-height: calc(100vh - 88px - 2.5rem); }
+
+  .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .product-page-hat {
