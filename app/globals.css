@@ -829,6 +829,10 @@ h3 {
   .home-hero-image { max-height: calc(100vh - 88px - 2.5rem); }
 }
 
+.product-page-hat {
+  padding-inline: 1.5rem;
+}
+
 .product-page-hat .gallery {
   justify-content: center;
 }
@@ -836,6 +840,10 @@ h3 {
 .product-page-hat .gallery-stage {
   width: min(100%, 22rem);
   margin-inline: auto;
+}
+
+.product-page-hat .product-buy {
+  text-align: left;
 }
 
 @media (min-width: 900px) {
@@ -846,12 +854,17 @@ h3 {
     padding: 1.25rem 1.5rem 4rem;
   }
 
-  .product-page-hat {
+  .product-page.product-page-hat {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    column-gap: 5rem;
+    width: min(72.5rem, calc(100% - 6rem));
+    margin-inline: auto;
+    padding: 3rem 0 4rem;
   }
 
   .product-page-hat .gallery-stage {
-    width: min(100%, 28rem);
+    width: 100%;
   }
 
   /* The hat sits at 48.6% of the frame, so shift it onto the info block's middle. */
