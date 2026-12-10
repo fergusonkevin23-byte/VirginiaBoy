@@ -38,20 +38,20 @@ const truckerImages: Record<string, CommerceImage> = {
   Fragment: {
     url: "/products/virginia-boy-trucker/trucker-fragment.png",
     altText: "Virginia Boy Trucker in Fragment",
-    width: 667,
-    height: 802,
+    width: 1290,
+    height: 1514,
   },
   Black: {
     url: "/products/virginia-boy-trucker/trucker-black.png",
     altText: "Virginia Boy Trucker in Black",
-    width: 930,
-    height: 871,
+    width: 1290,
+    height: 1514,
   },
   Camo: {
     url: "/products/virginia-boy-trucker/trucker-camo.png",
     altText: "Virginia Boy Trucker in Camo",
     width: 1290,
-    height: 992,
+    height: 1514,
   },
 };
 

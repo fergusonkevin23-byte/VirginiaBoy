@@ -46,7 +46,7 @@ export default async function CartPage(props: PageProps<"/cart">) {
                 <li key={line.id} className="flex gap-4 py-6">
                   <Link
                     href={`/products/${line.productHandle}`}
-                    className="flex h-28 w-20 shrink-0 items-center justify-center bg-surface"
+                    className="product-photo flex w-20 shrink-0 items-center justify-center"
                   >
                     <ProductImage image={line.image} sizes="80px" className="max-h-full max-w-full object-contain" />
                   </Link>

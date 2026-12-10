@@ -58,7 +58,7 @@ export function CatalogGrid({
                   image={product.featuredImage}
                   sizes="(min-width: 700px) 33vw, 50vw"
                   priority={index < priorityCount}
-                  className="!static !h-auto !w-auto max-h-full max-w-full object-contain"
+                  className="object-contain"
                 />
               </div>
               <div className="catalog-meta">

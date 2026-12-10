@@ -13,7 +13,7 @@ export function ProductCard({
   return (
     <article className="group">
       <Link href={`/products/${product.handle}`} className="block">
-        <div className="relative aspect-[3/4] bg-border">
+        <div className="product-photo relative flex items-center justify-center">
           <ProductImage
             image={product.featuredImage}
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"

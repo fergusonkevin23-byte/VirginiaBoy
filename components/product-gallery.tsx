@@ -38,7 +38,7 @@ export function ProductGallery({
                 <ProductImage
                   image={image}
                   sizes="52px"
-                  className="h-full w-full object-contain"
+                  className="object-contain"
                 />
               </button>
             </li>
@@ -50,7 +50,7 @@ export function ProductGallery({
           image={current}
           sizes="(min-width: 900px) 50vw, 100vw"
           priority
-          className="max-h-[78vh] w-auto max-w-full object-contain"
+          className="object-contain"
         />
       </div>
     </div>
