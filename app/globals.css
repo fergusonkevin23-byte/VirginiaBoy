@@ -533,8 +533,11 @@ h3 {
   flex: 1;
   height: 36px;
   border: 0;
+  border-bottom: 1px solid transparent;
   border-radius: 0;
-  background: #d9d9d9;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
   color: #111;
   padding: 0 0.75rem;
   font: 400 11px Arial, Helvetica, sans-serif;
@@ -544,10 +547,20 @@ h3 {
   color: #555;
 }
 
+.newsletter-form input:focus,
+.newsletter-form input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: #111;
+  color: #000;
+}
+
 .newsletter-form button {
   height: 36px;
   border: 0;
   border-radius: 0;
+  outline: none;
+  box-shadow: none;
   background: #bdbdbd;
   color: #111;
   padding: 0 0.9rem;
@@ -556,6 +569,15 @@ h3 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.newsletter-form button:focus,
+.newsletter-form button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .site-footer {
