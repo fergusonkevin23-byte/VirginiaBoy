@@ -14,10 +14,11 @@ export default function HomePage() {
     <main id="main" className="splash" tabIndex={-1}>
       <h1 className="sr-only">Virginia Boy</h1>
       <Image
-        src="/images/hero-original.png"
+        src="/images/hero-enhanced-2-moderate-web-2580.jpg"
         alt="Virginia Boy trucker cap, from behind"
         fill
         priority
+        quality={90}
         sizes="100vw"
         className="splash-photo"
       />
