@@ -16,11 +16,10 @@ export default function HomePage() {
       <Image
         src="/images/hero-original.png"
         alt="Virginia Boy trucker cap, from behind"
-        width={1290}
-        height={1319}
+        fill
         priority
+        sizes="100vw"
         className="splash-photo"
-        sizes="(max-width: 760px) 100vw, 70vh"
       />
       <SplashEnter />
     </main>
