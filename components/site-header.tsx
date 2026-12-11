@@ -212,7 +212,7 @@ export function SiteHeader({
   const mobileCurrent = mobileStack[mobileStack.length - 1];
   const mobileItems = mobileCurrent?.children ?? [
     shopMenu,
-    { label: "Account", href: "/account" },
+    { label: "About", href: "/about" },
   ];
   const headerClass = [
     "site-header",
@@ -248,8 +248,8 @@ export function SiteHeader({
           >
             Shop
           </button>
-          <Link href="/account" className={top ? "nav-link is-dimmed" : "nav-link"}>
-            Account
+          <Link href="/about" className={top ? "nav-link is-dimmed" : "nav-link"}>
+            About
           </Link>
         </nav>
         <Link href="/shop" className="wordmark">
