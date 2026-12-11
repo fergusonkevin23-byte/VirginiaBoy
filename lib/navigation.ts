@@ -25,16 +25,6 @@ export const shopMenu: MenuNode = {
   ],
 };
 
-export const etcMenu: MenuNode = {
-  label: "Etc.",
-  children: [
-    { label: "Lookbook", href: "/lookbook" },
-    { label: "Mission Statement", href: "/mission-statement" },
-    { label: "Client Service", href: "/contact" },
-    { label: "Instagram", href: "https://instagram.com/Virginiaboy_" },
-  ],
-};
-
 export const collectionTitles: Record<string, string> = {
   "new-arrivals": "New Arrivals",
   shirts: "Shirts",

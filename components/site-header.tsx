@@ -4,9 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { etcMenu, shopMenu, type MenuNode } from "@/lib/navigation";
-
-type TopId = "shop" | "etc";
+import { shopMenu, type MenuNode } from "@/lib/navigation";
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,14 +73,13 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const shopPanelId = useId();
-  const etcPanelId = useId();
   const drawerId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const [top, setTop] = useState<TopId | null>(null);
+  const [top, setTop] = useState(false);
   const [topVisible, setTopVisible] = useState(false);
   const [sub, setSub] = useState<MenuNode | null>(null);
   const [subVisible, setSubVisible] = useState(false);
@@ -92,7 +89,7 @@ export function SiteHeader({
   const [path, setPath] = useState(pathname);
   if (path !== pathname) {
     setPath(pathname);
-    setTop(null);
+    setTop(false);
     setTopVisible(false);
     setSub(null);
     setSubVisible(false);
@@ -106,17 +103,17 @@ export function SiteHeader({
     setTopVisible(false);
     setSubVisible(false);
     window.setTimeout(() => {
-      setTop(null);
+      setTop(false);
       setSub(null);
     }, delay);
   }
 
-  function openTop(id: TopId) {
-    if (top === id) {
+  function openTop() {
+    if (top) {
       closeDesktop();
       return;
     }
-    setTop(id);
+    setTop(true);
     setSub(null);
     setSubVisible(false);
     if (prefersReducedMotion()) {
@@ -212,11 +209,9 @@ export function SiteHeader({
     return () => document.body.classList.remove("drawer-open");
   }, [mobileVisible]);
 
-  const activeMenu = top === "etc" ? etcMenu : shopMenu;
   const mobileCurrent = mobileStack[mobileStack.length - 1];
   const mobileItems = mobileCurrent?.children ?? [
     shopMenu,
-    etcMenu,
     { label: "Account", href: "/account" },
   ];
   const headerClass = [
@@ -246,21 +241,12 @@ export function SiteHeader({
         <nav className="site-nav" aria-label="Primary">
           <button
             type="button"
-            className={top && top !== "shop" ? "nav-link is-dimmed" : "nav-link"}
-            aria-expanded={top === "shop"}
+            className="nav-link"
+            aria-expanded={top}
             aria-controls={shopPanelId}
-            onClick={() => openTop("shop")}
+            onClick={() => openTop()}
           >
             Shop
-          </button>
-          <button
-            type="button"
-            className={top && top !== "etc" ? "nav-link is-dimmed" : "nav-link"}
-            aria-expanded={top === "etc"}
-            aria-controls={etcPanelId}
-            onClick={() => openTop("etc")}
-          >
-            Etc.
           </button>
           <Link href="/account" className={top ? "nav-link is-dimmed" : "nav-link"}>
             Account
@@ -282,11 +268,11 @@ export function SiteHeader({
         </Link>
         {top ? (
           <div
-            id={top === "shop" ? shopPanelId : etcPanelId}
+            id={shopPanelId}
             className={topVisible ? "submenu is-shown" : "submenu"}
           >
             <MenuList
-              items={activeMenu.children ?? []}
+              items={shopMenu.children ?? []}
               onOpen={openSub}
               onNavigate={closeDesktop}
             />
